@@ -1,6 +1,8 @@
 #include "Snake.h"
 #include "raymath.h"
 
+
+// autoplay function to be added
 void Snake::Main()
 {
     InitWindow(screenWidth, screenHeight, "Snake Game");
