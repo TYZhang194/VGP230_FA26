@@ -2,6 +2,7 @@
 #include <string>
 #include <iostream>
 #include <raymath.h>
+#include "Snake.h"
 
 //TianYi Zhang's Repo
 
@@ -572,6 +573,7 @@ void HypotrochoidDrawing()
 
 int main()
 {
-    HypotrochoidDrawing();
+    Snake game;
+    game.Main();
     return 0;
 }
