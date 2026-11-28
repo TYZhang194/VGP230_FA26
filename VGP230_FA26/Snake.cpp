@@ -220,7 +220,7 @@ void Snake::Update()
         {
             framecount++;
 
-            if (framecount >= 20)
+            if (framecount >= 15)
             {
                 framecount = 0;
 
@@ -325,7 +325,7 @@ void Snake::Draw()
         piece.Update();
 
     // Score and timer panel.
-    DrawRectangle(0, 0, screenWidth, 45, Fade(RAYWHITE, 0.9f));
+    DrawRectangle(0, 0, screenWidth, HUD_HEIGHT, RAYWHITE);
     DrawText(TextFormat("Score: %i", score), 15, 10, 25, DARKBLUE);
     DrawText(TextFormat("Autoplay: %.1f s", autoplayTime), 220, 10, 25,
         autoplayTime > 0.0f ? DARKGREEN : GRAY);

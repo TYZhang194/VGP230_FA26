@@ -12,8 +12,10 @@ public:
     static const int TILE_SIZE = 73;
     static const int screenWidth = 1600;
     static const int screenHeight = 1200;
+    static const int HUD_HEIGHT = 60;
+
     static const int columns = screenWidth / TILE_SIZE;
-    static const int rows = screenHeight / TILE_SIZE;
+    static const int rows = (screenHeight - HUD_HEIGHT) / TILE_SIZE;
     static const int totalCells = columns * rows;
 
     bool turned = false;
@@ -27,9 +29,9 @@ public:
     float autoplayTime = 0.0f;
 
     Vector2 speed = { TILE_SIZE, 0 };
-    Vector2 bordergap = { (float)(screenWidth % TILE_SIZE), (float)(screenHeight % TILE_SIZE) };
-    Vector2 min = { bordergap.x / 2, bordergap.y / 2 };
-    Vector2 max = { screenWidth - bordergap.x / 2, screenHeight - bordergap.y / 2 };
+    Vector2 bordergap = { (float)(screenWidth % TILE_SIZE), (float)((screenHeight - HUD_HEIGHT) % TILE_SIZE) };
+    Vector2 min = { bordergap.x / 2, HUD_HEIGHT + bordergap.y / 2 };
+    Vector2 max = { min.x + columns * TILE_SIZE, min.y + rows * TILE_SIZE };
 
     Vector2 indexToScreen(bool random = false, tuple<int, int> index = { -1, -1 })
     {
